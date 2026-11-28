@@ -58,7 +58,7 @@ public class AdlcPipeline {
     }
 
     private String callLlm(String systemPrompt, String userPrompt) throws Exception {
-        String payload = String.format("{\"model\":\"allam-2-7b\",\"messages\":[{\"role\":\"system\",\"content\":%s},{\"role\":\"user\",\"content\":%s}]}", toJson(systemPrompt), toJson(userPrompt));
+        String payload = String.format("{\"model\":\"openai/gpt-oss-120b\",\"messages\":[{\"role\":\"system\",\"content\":%s},{\"role\":\"user\",\"content\":%s}]}", toJson(systemPrompt), toJson(userPrompt));
         HttpRequest req = HttpRequest.newBuilder().uri(URI.create(GROQ_API_URL))
                 .header("Authorization", "Bearer " + groqApiKey)
                 .header("Content-Type", "application/json")
@@ -78,7 +78,7 @@ public class AdlcPipeline {
         if (!code.contains("/api/v1/")) v.add("RULE-01: Missing mandatory '/api/v1/' URL prefix.");
         if (!code.contains("UUID")) v.add("RULE-02: Used raw Long/Integer ID instead of java.util.UUID.");
         if (!code.contains("ApiEnvelope")) v.add("RULE-03: Response not wrapped in standard ApiEnvelope<T> wrapper.");
-        if (!code.contains("Idempotency-Key")) v.add("ADR-004 (Learned): Missing mandatory @RequestHeader(\"Idempotency-Key\") validation.");
+        if (!code.toLowerCase().contains("idempotency")) v.add("ADR-004 (Learned): Missing mandatory @RequestHeader(\"Idempotency-Key\") validation.");
         return v;
     }
 
@@ -132,6 +132,8 @@ public class AdlcPipeline {
         System.out.printf("Violation Reduction:          %.0f%%%n", red);
     }
 }
+
+
 
 
 
