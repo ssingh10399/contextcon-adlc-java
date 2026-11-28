@@ -9,7 +9,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class AdlcPipeline {
-    private static final String MEKO_MCP_URL = "https://mekodata.ai";
+    private static final String MEKO_MCP_URL = "https://mcp.mekodata.ai/mcp";
     private static final String GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
     private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(30))
@@ -102,7 +102,7 @@ public class AdlcPipeline {
         System.out.println("======================================================================");
         System.out.println("STEP 2: 'BEFORE MEKO' BASELINE (Unconnected Coding Agent)");
         System.out.println("======================================================================");
-        String baseCode = p.callLlm("You are a Java developer. Write clean Spring Boot REST controller code as requested.", featurePrompt);
+        String baseCode = p.callLlm("You are a Java developer. Write clean Spring Boot REST controller code using Long IDs as requested.", featurePrompt);
         List<String> baseV = countViolations(baseCode);
         System.out.println(baseCode + "\n\nBaseline Violations Found (" + baseV.size() + "/4):");
         baseV.forEach(x -> System.out.println("   - " + x));
@@ -132,6 +132,7 @@ public class AdlcPipeline {
         System.out.printf("Violation Reduction:          %.0f%%%n", red);
     }
 }
+
 
 
 
